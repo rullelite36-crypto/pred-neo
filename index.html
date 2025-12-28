@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>PRED NEO</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{
+  width:100%;height:100%;
+  background:#000;
+  font-family:Arial,sans-serif;
+  overflow:hidden;
+}
+
+/* BACKGROUND */
+body::before{
+  content:"";
+  position:absolute;
+  width:200%;
+  height:200%;
+  background:
+    repeating-linear-gradient(0deg,rgba(140,0,255,.12) 0 1px,transparent 1px 22px),
+    repeating-linear-gradient(90deg,rgba(0,170,255,.12) 0 1px,transparent 1px 22px);
+  animation:move 20s linear infinite;
+}
+@keyframes move{to{transform:translate(-60px,-60px)}}
+
+.wrapper{
+  position:relative;
+  z-index:2;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+
+/* BOX */
+.login-box,.container{
+  background:rgba(0,0,0,.85);
+  padding:40px;
+  border-radius:22px;
+  width:90%;
+  max-width:420px;
+  border:4px solid;
+  animation:borderNeo 4s linear infinite;
+  box-shadow:0 0 40px rgba(140,0,255,.9);
+}
+@keyframes borderNeo{
+  0%{border-color:#7f00ff}
+  50%{border-color:#00b3ff}
+  100%{border-color:#7f00ff}
+}
+
+h1{
+  text-align:center;
+  color:#b266ff;
+  margin-bottom:25px;
+  text-shadow:0 0 15px #7f00ff,0 0 25px #00b3ff;
+}
+
+label{
+  color:#fff;
+  font-size:18px;
+  margin-top:15px;
+  display:block;
+}
+
+input,select{
+  width:100%;
+  padding:14px;
+  margin-top:8px;
+  border:none;
+  border-radius:12px;
+  font-size:18px;
+}
+
+button{
+  width:100%;
+  padding:15px;
+  margin-top:25px;
+  font-size:20px;
+  font-weight:bold;
+  border:none;
+  border-radius:12px;
+  background:linear-gradient(90deg,#7f00ff,#00b3ff);
+  color:#fff;
+  cursor:pointer;
+  box-shadow:0 0 20px #7f00ff;
+}
+button:hover{transform:scale(1.05)}
+
+.result{
+  margin-top:20px;
+  font-size:22px;
+  color:#8fd3ff;
+  text-shadow:0 0 8px #00b3ff;
+  text-align:center;
+}
+
+/* LOADING LOGIN */
+#loadingLogin{
+  display:none;
+  margin-top:18px;
+  font-size:18px;
+  color:#b266ff;
+  text-align:center;
+  text-shadow:0 0 10px #7f00ff,0 0 20px #00b3ff;
+  animation:blink 1s infinite alternate;
+}
+@keyframes blink{from{opacity:1}to{opacity:.5}}
+
+/* TELEGRAM BOX */
+.tg-box{
+  margin-top:18px;
+  padding:14px;
+  background:linear-gradient(90deg,#0066ff,#00b3ff);
+  border-radius:14px;
+  text-align:center;
+  box-shadow:0 0 20px rgba(0,170,255,.9);
+  cursor:pointer;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+}
+.tg-box:hover{transform:scale(1.05)}
+.tg-box span{
+  color:#fff;
+  font-size:16px;
+  font-weight:bold;
+}
+.tg-icon{
+  width:26px;
+  height:26px;
+}
+
+/* HIDE */
+#app{display:none}
+</style>
+</head>
+
+<body>
+<div class="wrapper">
+
+<!-- LOGIN -->
+<div class="login-box" id="login">
+  <h1>🔐 LOGIN PRED NEO</h1>
+
+  <label>Password</label>
+  <input type="password" id="password" placeholder="Masukkan password">
+
+  <button onclick="login()">MASUK</button>
+
+  <div id="loadingLogin">sabar yaa ini bakal gacor kok @neo</div>
+  <div class="result" id="loginMsg"></div>
+</div>
+
+<!-- APP -->
+<div class="container" id="app">
+  <h1>🎲 PREDIKSI K/B - POLA NEO</h1>
+
+  <label>Angka M1</label>
+  <input type="number" id="m1">
+
+  <label>Angka M2</label>
+  <input type="number" id="m2">
+
+  <label>Tipe Device</label>
+  <select id="device">
+    <option value="android-chrome">Android Chrome</option>
+    <option value="android-google">Android Google</option>
+    <option value="iphone">iPhone</option>
+  </select>
+
+  <label>Menit (0-59)</label>
+  <input type="number" id="menit">
+
+  <button onclick="prediksi()">🔮 PREDIKSI SEKARANG</button>
+
+  <!-- TELEGRAM -->
+  <div class="tg-box" onclick="window.open('https://t.me/xneoooo','_blank')">
+    <img class="tg-icon" src="https://upload.wikimedia.org/wikipedia/commons/8/82/Telegram_logo.svg">
+    <span>there is a problem? chat !!</span>
+  </div>
+
+  <div class="result" id="hasil"></div>
+</div>
+
+</div>
+
+<script>
+function login(){
+  const pass=document.getElementById("password").value;
+  const loading=document.getElementById("loadingLogin");
+  const msg=document.getElementById("loginMsg");
+  msg.innerText="";
+
+  if(pass==="TESNEO12"){
+    loading.style.display="block";
+    setTimeout(()=>{
+      document.getElementById("login").style.display="none";
+      document.getElementById("app").style.display="block";
+      loading.style.display="none";
+    },2000);
+  }else{
+    msg.innerText="❌ PASSWORD SALAH";
+  }
+}
+
+function prediksi(){
+  const m1=+document.getElementById("m1").value;
+  const m2=+document.getElementById("m2").value;
+  const d=document.getElementById("device").value;
+  const m=+document.getElementById("menit").value;
+
+  let pola="K";
+  if(d==="android-chrome") pola=(m%3===0)?"B":"K";
+  if(d==="android-google") pola=(m%4<2)?"B":"K";
+  if(d==="iphone") pola=(m%2===0)?"B":"K";
+
+  const naikTurun = m2>m1 ? "B" : "K";
+
+  document.getElementById("hasil").innerHTML=
+  `🎯 Pola Menit: <b>${pola}</b><br>🔄 Naik / Turun: <b>${naikTurun}</b>`;
+}
+</script>
+
+</body>
+</html>
